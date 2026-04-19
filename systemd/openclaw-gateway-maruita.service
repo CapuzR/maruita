@@ -1,0 +1,32 @@
+[Unit]
+Description=OpenClaw Gateway — Maruita (Maru's personal agent)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=capuzr
+Group=capuzr
+WorkingDirectory=/home/capuzr
+ExecStart=/usr/bin/node /home/capuzr/.npm-global/lib/node_modules/openclaw/dist/index.js --profile maruita gateway --port 18790
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+TimeoutStartSec=120
+SuccessExitStatus=0 143
+KillMode=control-group
+
+Environment=HOME=/home/capuzr
+Environment=TMPDIR=/tmp
+Environment=PATH=/usr/local/bin:/home/capuzr/.npm-global/bin:/home/capuzr/bin:/usr/bin:/bin
+Environment=OPENCLAW_GATEWAY_PORT=18790
+Environment=OPENCLAW_SYSTEMD_UNIT=openclaw-gateway-maruita.service
+Environment=OPENCLAW_SERVICE_MARKER=openclaw
+Environment=OPENCLAW_SERVICE_KIND=gateway
+
+# CAP_AUTH_TOKEN is injected via systemd drop-in at:
+#   /etc/systemd/system/openclaw-gateway-maruita.service.d/cap-auth.conf
+# Same value as Cap's drop-in — shared secret for both agents' access to Cloudflare Workers.
+# Do NOT commit the drop-in.
+
+[Install]
+WantedBy=multi-user.target

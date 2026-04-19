@@ -1,0 +1,36 @@
+# Secrets — NEVER commit
+**/agents/*/agent/auth-profiles.json
+**/agents/*/agent/auth-state.json
+**/openclaw.json
+**/*.env
+**/*.env.*
+**/cap-auth.conf
+
+# Runtime state — not portable
+**/agents/*/sessions/
+**/workspace-agent-*/
+**/delivery-queue/
+**/flows/
+**/tasks/
+**/logs/
+**/canvas/
+**/credentials/
+**/identity/
+**/telegram/
+**/devices/
+**/exec-approvals.json
+**/update-check.json
+
+# Node / npm
+node_modules/
+package-lock.json
+npm-debug.log*
+.npm/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

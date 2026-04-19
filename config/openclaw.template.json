@@ -1,0 +1,122 @@
+{
+  "_note": "Replace every YOUR_* placeholder before use. Runs with `openclaw --profile maruita gateway --port 18790`, so state isolates under ~/.openclaw-maruita/. After editing, chmod 600 this file.",
+  "agents": {
+    "defaults": {
+      "workspace": "/home/capuzr/.openclaw-maruita/workspace",
+      "models": {
+        "openai-codex/gpt-5.4": {}
+      },
+      "model": {
+        "primary": "openai-codex/gpt-5.4"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Maruita",
+        "tools": {
+          "alsoAllow": ["group:runtime", "group:web", "group:fs"],
+          "deny": [],
+          "elevated": {
+            "enabled": true,
+            "allowFrom": {
+              "telegram": [8755649339]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN"
+    },
+    "port": 18790,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowInsecureAuth": true,
+      "allowedOrigins": [
+        "http://localhost:3001",
+        "https://localhost:3001"
+      ]
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    },
+    "reload": {
+      "mode": "hot"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "provider": "duckduckgo",
+        "enabled": true
+      }
+    },
+    "exec": {
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "auth": {
+    "profiles": {
+      "openai-codex:capuzr@gmail.com": {
+        "provider": "openai-codex",
+        "mode": "oauth"
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      },
+      "botToken": "YOUR_MARUITA_BOT_TOKEN"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "duckduckgo": { "enabled": true },
+      "telegram": { "enabled": true },
+      "openai": { "enabled": true }
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": { "enabled": true },
+        "command-logger": { "enabled": true },
+        "session-memory": { "enabled": true }
+      }
+    }
+  }
+}
